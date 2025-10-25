@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Willis Emporium</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">Willis Emporium</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#products">Collections</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Video -->
+    <section class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="willis.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay">
+            <h1>Welcome to Willis Emporium</h1>
+            <p>Elegance in Every Detail</p>
+        </div>
+    </section>
+
+    <!-- Offer Section -->
+    <section class="offer-section">
+        <h2>Exclusive Offers</h2>
+        <p>Use your <strong>CMR College ID Card</strong> for a <strong>30% discount</strong> on all items!</p>
+        <p>Special for <strong>CMR Ladies</strong>: Enjoy a <strong>40% discount</strong> on every purchase!</p>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <h2>Our Collections</h2>
+        <div class="product-grid">
+            <!-- Sarees -->
+            <div class="product-card">
+                <img src="saree1.jpg" alt="Saree">
+                <h3>Saree</h3>
+                <p>Timeless elegance in every drape.</p>
+                <div class="quantity">
+                    <label for="saree-qty">Quantity:</label>
+                    <input type="number" id="saree-qty" min="1" value="1">
+                </div>
+                <button class="buy-now">Buy Now</button>
+            </div>
+            <!-- Anklets -->
+            <div class="product-card">
+                <img src="anklet.png" alt="Anklet">
+                <h3>Anklet</h3>
+                <p>Adorn your steps with grace.</p>
+                <div class="quantity">
+                    <label for="anklet-qty">Quantity:</label>
+                    <input type="number" id="anklet-qty" min="1" value="1">
+                </div>
+                <button class="buy-now">Buy Now</button>
+            </div>
+            <!-- Willis Bangles (Special Item) -->
+            <div class="product-card special">
+                <img src="bangles.jpg" alt="Willis Bangle">
+                <h3>Willis Bangles</h3>
+                <p>Our signature piece, crafted with love.</p>
+                <div class="quantity">
+                    <label for="bangle-qty">Quantity:</label>
+                    <input type="number" id="bangle-qty" min="1" value="1">
+                </div>
+                <button class="buy-now">Buy Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Button -->
+    <section class="journey-section">
+        <a href="about.html" class="journey-btn">See Our Journey</a>
+    </section>
+
+    <!-- Advertisement Pop-up -->
+    <div class="ad-popup" id="ad-popup">
+        <div class="ad-content">
+            <span class="ad-close-btn">&times;</span>
+            <h3>Kittu Jackets Sponsored by Uppal Balu</h3>
+            <img src="kittu.png" alt="Kittu Jacket" class="ad-image">
+            <p class="ad-quote">Even our jacket seller wears a torn banian—style with a smile!</p>
+        </div>
+    </div>
+
+    <!-- QR Code Pop-up -->
+    <div class="popup" id="qr-popup">
+        <div class="popup-content">
+            <span class="close-btn">&times;</span>
+            <h3>Scan to Purchase</h3>
+            <img src="placeholder-qr.jpg" alt="QR Code" class="qr-code">
+            <p>Scan the QR code to proceed with your purchase.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>Contact Us: 6303271196</p>
+        <p>&copy; 2025 Willis Emporium. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('open');
+        });
+
+        // Buy Now Button - Show QR Popup
+        const buyButtons = document.querySelectorAll('.buy-now');
+        const qrPopup = document.getElementById('qr-popup');
+        const qrCloseBtn = document.querySelector('.close-btn');
+
+        buyButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                qrPopup.style.display = 'flex';
+            });
+        });
+
+        qrCloseBtn.addEventListener('click', () => {
+            qrPopup.style.display = 'none';
+        });
+
+        // Close QR popup when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === qrPopup) {
+                qrPopup.style.display = 'none';
+            }
+        });
+
+        // Advertisement Popup on Scroll
+        const adPopup = document.getElementById('ad-popup');
+        const adCloseBtn = document.querySelector('.ad-close-btn');
+        const productsSection = document.getElementById('products');
+        let hasShownAd = false;
+
+        window.addEventListener('scroll', () => {
+            if (hasShownAd) return;
+            const rect = productsSection.getBoundingClientRect();
+            if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+                adPopup.style.display = 'flex';
+                hasShownAd = true;
+            }
+        });
+
+        adCloseBtn.addEventListener('click', () => {
+            adPopup.style.display = 'none';
+        });
+
+        // Close ad popup when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === adPopup) {
+                adPopup.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

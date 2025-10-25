@@ -1,0 +1,463 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #fff5f5;
+    color: #333;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #ff6f61, #de6262);
+    padding: 15px 30px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #fff;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ffebee;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    margin: 4px 0;
+    transition: all 0.3s;
+}
+
+.hamburger.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+}
+
+.hero-overlay h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-overlay p {
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Offer Section */
+.offer-section {
+    text-align: center;
+    padding: 50px 20px;
+    background: #ffebee;
+}
+
+.offer-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #de6262;
+}
+
+.offer-section p {
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+/* Products Section */
+.products-section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.products-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #de6262;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.product-card.special {
+    border: 2px solid #de6262;
+    background: #fff5f5;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.product-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin: 15px 0;
+    color: #de6262;
+}
+
+.product-card p {
+    font-size: 1rem;
+    color: #666;
+}
+
+.quantity {
+    margin: 15px 0;
+}
+
+.quantity label {
+    margin-right: 10px;
+    font-size: 1rem;
+}
+
+.quantity input {
+    width: 60px;
+    padding: 5px;
+    border: 1px solid #de6262;
+    border-radius: 5px;
+}
+
+.buy-now {
+    background: #de6262;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+.buy-now:hover {
+    background: #ff6f61;
+}
+
+/* Journey Section */
+.journey-section {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.journey-btn {
+    display: inline-block;
+    background: #de6262;
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: background 0.3s;
+}
+
+.journey-btn:hover {
+    background: #ff6f61;
+}
+
+/* QR Code Popup */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.popup-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.qr-code {
+    width: 150px;
+    height: 150px;
+    margin: 20px 0;
+}
+
+/* Footer */
+footer {
+    background: #de6262;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* Advertisement Popup */
+.ad-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8); /* Slightly darker overlay for emphasis */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.ad-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 90vw; /* Full width with slight margin */
+    max-width: 800px; /* Max width for large screens */
+    height: auto;
+    max-height: 90vh; /* Ensure content fits within viewport height */
+    position: relative;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.5s ease-in;
+    overflow-y: auto; /* Allow scrolling if content overflows */
+}
+
+.ad-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem; /* Larger close button for visibility */
+    cursor: pointer;
+    color: #de6262;
+    transition: color 0.3s;
+}
+
+.ad-close-btn:hover {
+    color: #ff6f61;
+}
+
+.ad-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; /* Larger heading for full-screen impact */
+    color: #de6262;
+    margin-bottom: 20px;
+}
+
+.ad-image {
+    width: 100%;
+    max-width: 500px; /* Increased for full-screen prominence */
+    height: auto; /* Maintains aspect ratio */
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.ad-quote {
+    font-size: 1.2rem; /* Slightly larger for readability */
+    color: #666;
+    font-style: italic;
+}
+
+/* Responsive Design for Advertisement Popup */
+@media (max-width: 768px) {
+    .ad-content {
+        width: 95vw; /* Slightly more width on tablet */
+        max-width: 600px;
+        padding: 20px;
+    }
+
+    .ad-content h3 {
+        font-size: 1.5rem;
+    }
+
+    .ad-image {
+        max-width: 350px; /* Adjusted for tablet */
+    }
+
+    .ad-quote {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .ad-content {
+        width: 95vw;
+        max-width: 350px; /* Compact for mobile */
+        padding: 15px;
+    }
+
+    .ad-content h3 {
+        font-size: 1.3rem;
+    }
+
+    .ad-image {
+        max-width: 250px; /* Smaller for mobile */
+    }
+
+    .ad-quote {
+        font-size: 0.9rem;
+    }
+
+    .ad-close-btn {
+        font-size: 1.5rem; /* Smaller close button for mobile */
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #de6262;
+        padding: 20px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        margin: 10px 0;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .hero-overlay h1 {
+        font-size: 2rem;
+    }
+
+    .hero-overlay p {
+        font-size: 1rem;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .hero-overlay h1 {
+        font-size: 1.5rem;
+    }
+
+    .offer-section h2, .products-section h2 {
+        font-size: 2rem;
+    }
+
+    .journey-btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+}

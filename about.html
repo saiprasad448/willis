@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Willis Emporium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fff5f5;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, #ff6f61, #de6262);
+            padding: 15px 30px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #fff;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffebee;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            margin: 4px 0;
+            transition: all 0.3s;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 20px 50px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #de6262;
+            margin-bottom: 20px;
+            animation: slideIn 1s ease-out;
+        }
+
+        .funny-quote {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .story {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .story-block {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 20px;
+            text-align: left;
+            animation: fadeIn 2.5s ease-in;
+        }
+
+        .story-block img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .story-block p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+        }
+
+        .highlight {
+            color: #de6262;
+            font-weight: 600;
+        }
+
+        .story-block.reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* Footer */
+        footer {
+            background: #de6262;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #de6262;
+                padding: 20px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .about-section h1 {
+                font-size: 2rem;
+            }
+
+            .funny-quote {
+                font-size: 1rem;
+            }
+
+            .story-block {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .story-block.reverse {
+                flex-direction: column;
+            }
+
+            .story-block img {
+                max-width: 250px;
+            }
+
+            .story-block p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .about-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .funny-quote {
+                font-size: 0.9rem;
+            }
+
+            .story-block img {
+                max-width: 200px;
+            }
+
+            .story-block p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">Willis Emporium</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#products">Collections</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- About Us Section -->
+    <section class="about-section">
+        <h1>Our Story</h1>
+        <div class="funny-quote">
+            "Bangles jingle louder when rolled by friends from Bapatla to Kandlakoya!"
+        </div>
+        <div class="story">
+            <div class="story-block">
+                <img src="bapatla.png" alt="Bapatla Durga">
+                <p><span class="highlight">Bapatla Durga</span>, the heart of Willis Emporium, started dreaming big in Kandlakoya. Sharing the same plate and blanket with her best friend Willis, she envisioned a world adorned with elegant bangles and sarees.</p>
+            </div>
+            <div class="story-block reverse">
+                <img src="ram.png" alt="Willis (Ram Das)">
+                <p><span class="highlight">Willis (Ram Das)</span>, the style maestro, brought flair to their vision. From late-night giggles on the same bed in Bapatla, he crafted designs that sparkle with modern charm.</p>
+            </div>
+            <div class="story-block">
+                <img src="collab.png" alt="Durga and Willis Collaboration">
+                <p>Together, Durga and Willis built <span class="highlight">Willis Emporium</span> at CMR College, turning their friendship into a legacy. Their bangles, sarees, and anklets carry the love of two friends who dared to dream.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Contact Us: info@willisemporium.com | +91 123 456 7890</p>
+        <p>&copy; 2025 Willis Emporium. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
